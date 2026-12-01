@@ -214,6 +214,22 @@
   .countdown span{display:block;font-family:'Anton',sans-serif;font-size:2rem;color:#fff;line-height:1}
   .countdown small{color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
   @media(max-width:820px){.ep-grid{grid-template-columns:1fr}.ep-cover{max-width:300px;margin:0 auto}}
+  /* TWO-UP SINGLES */
+  .singles{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .single{display:flex;flex-direction:column}
+  .single-cover{width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);margin-bottom:18px}
+  .ph-cover{display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#ff2196,#3a0c3a 72%);color:#fff;font-family:'Anton',sans-serif;font-size:2.2rem;letter-spacing:1px;line-height:.95;padding:20px}
+  .single h3{font-family:'Anton',sans-serif;font-size:2rem;letter-spacing:.5px;margin:2px 0 8px;color:#fff}
+  @media(max-width:820px){.singles{grid-template-columns:1fr;gap:34px}.single-cover{max-width:320px;margin-left:auto;margin-right:auto}}
+  /* POPUP TWO-UP */
+  .eps-duo{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .eps-card{width:min(42vw,190px);display:flex;flex-direction:column;align-items:center}
+  .eps-card .eps-cover{width:100%;aspect-ratio:1/1;margin:0}
+  .eps-card .ph-cover{width:100%;aspect-ratio:1/1;margin:0;font-size:1.2rem;border-radius:16px}
+  .eps-name{margin:10px 0 2px;color:#fff;font-weight:800;font-size:.98rem}
+  .eps-card .eps-btn{margin-top:8px;padding:10px 20px;font-size:.88rem;box-shadow:0 8px 24px rgba(255,33,150,.45)}
+  .eps-card .eps-links{margin-top:9px;gap:12px}
+  .eps-card .eps-links a{font-size:.85rem}
   /* SUPPORT / TIPS */
   .support{background:linear-gradient(rgba(8,8,20,.6),rgba(8,8,20,.82)),url('luke-book-bg.jpg') 38% 12%/cover no-repeat;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;min-height:60vh;display:flex;align-items:center}
   .support .note{max-width:620px;margin:0 auto 26px;color:var(--muted)}
@@ -227,14 +243,29 @@
 </head>
 <body>
 
-<div id="epSplash" role="dialog" aria-label="Vice City — Out Now">
+<div id="epSplash" role="dialog" aria-label="New Music — Out Now">
   <button id="epSkip" aria-label="Close">&times;</button>
-  <img src="vice-city-cover.jpg" alt="Luke Taleno — Vice City single cover" class="eps-cover" />
-  <div class="eps-kicker">New Single · Out Now</div>
-  <a href="https://open.spotify.com/album/2qgWIS6FCMpsXGMlZQd0jN" target="_blank" rel="noopener" class="eps-btn" id="epEnter">Stream Vice City &rarr;</a>
-  <div class="eps-links">
-    <a href="https://music.apple.com/us/album/vice-city-single/6838016527" target="_blank" rel="noopener">Apple Music</a>
-    <a href="https://music.amazon.com/tracks/B0HSLV1CWQ" target="_blank" rel="noopener">Amazon Music</a>
+  <div class="eps-kicker" style="margin-top:0;margin-bottom:20px">New Music · Out Now</div>
+  <div class="eps-duo">
+    <div class="eps-card">
+      <img src="vice-city-cover.jpg" alt="Luke Taleno — Vice City single cover" class="eps-cover" />
+      <div class="eps-name">Vice City</div>
+      <a href="https://open.spotify.com/album/2qgWIS6FCMpsXGMlZQd0jN" target="_blank" rel="noopener" class="eps-btn" id="epEnter">Stream &rarr;</a>
+      <div class="eps-links">
+        <a href="https://music.apple.com/us/album/vice-city-single/6838016527" target="_blank" rel="noopener">Apple</a>
+        <a href="https://music.amazon.com/tracks/B0HSLV1CWQ" target="_blank" rel="noopener">Amazon</a>
+      </div>
+    </div>
+    <div class="eps-card">
+      <div class="eps-cover ph-cover" style="position:relative;padding:0;overflow:hidden"><span>MY BRAIN<br>IS FRIED</span><img src="mybrain-cover.jpg" alt="Luke Taleno — My Brain Is Fried single cover" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+      <div class="eps-name">My Brain Is Fried</div>
+      <a href="https://open.spotify.com/album/74ee78HktAjqDQYgAPe5OE" target="_blank" rel="noopener" class="eps-btn">Stream &rarr;</a>
+      <div class="eps-links">
+        <a href="https://music.apple.com/us/album/my-brain-is-fried-single/6837789282" target="_blank" rel="noopener">Apple</a>
+        <a href="https://music.amazon.com/tracks/B0HSK2PV2R" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://youtu.be/P8W12djGvjs" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -271,17 +302,31 @@
 </header>
 
 <section class="epsec" id="ep">
-  <div class="wrap ep-grid" style="align-items:start">
-    <img src="vice-city-cover.jpg" alt="Luke Taleno — Vice City single cover" class="ep-cover" />
-    <div>
-      <div class="eyebrow">New Single · Out Now</div>
-      <h2>Vice <span class="c">City</span></h2>
-      <p class="lead" style="margin:10px 0 12px;font-weight:700;color:#fff">Luke Taleno's new single.</p>
-      <p style="color:var(--muted);margin:0 0 18px">Pure Miami energy — neon nights, 305 heat, and the sound of the city Luke calls home. Out now on all platforms.</p>
-      <div class="streamrow">
-        <a href="https://open.spotify.com/album/2qgWIS6FCMpsXGMlZQd0jN" target="_blank" rel="noopener" class="btn btn-pink">Spotify</a>
-        <a href="https://music.apple.com/us/album/vice-city-single/6838016527" target="_blank" rel="noopener" class="btn btn-cyan">Apple Music</a>
-        <a href="https://music.amazon.com/tracks/B0HSLV1CWQ" target="_blank" rel="noopener" class="btn btn-cyan">Amazon Music</a>
+  <div class="wrap">
+    <div class="sec-head center" style="margin-bottom:30px"><div class="eyebrow">New Music · Out Now</div><h2>Out <span class="c">Now</span></h2></div>
+    <div class="singles">
+      <div class="single">
+        <img src="vice-city-cover.jpg" alt="Luke Taleno — Vice City single cover" class="single-cover" />
+        <div class="eyebrow">New Single</div>
+        <h3>Vice <span class="c">City</span></h3>
+        <p style="color:var(--muted);margin:0 0 16px">Pure Miami energy — neon nights, 305 heat, and the sound of the city Luke calls home.</p>
+        <div class="streamrow">
+          <a href="https://open.spotify.com/album/2qgWIS6FCMpsXGMlZQd0jN" target="_blank" rel="noopener" class="btn btn-pink">Spotify</a>
+          <a href="https://music.apple.com/us/album/vice-city-single/6838016527" target="_blank" rel="noopener" class="btn btn-cyan">Apple Music</a>
+          <a href="https://music.amazon.com/tracks/B0HSLV1CWQ" target="_blank" rel="noopener" class="btn btn-cyan">Amazon</a>
+        </div>
+      </div>
+      <div class="single">
+        <div class="single-cover ph-cover" style="position:relative;padding:0;overflow:hidden"><span>MY BRAIN<br>IS FRIED</span><img src="mybrain-cover.jpg" alt="Luke Taleno — My Brain Is Fried single cover" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+        <div class="eyebrow">New Single</div>
+        <h3>My Brain Is <span class="c">Fried</span></h3>
+        <p style="color:var(--muted);margin:0 0 16px">A bilingual burnout anthem with a beat that turns you loose — relatable, raw, and made to move to.</p>
+        <div class="streamrow">
+          <a href="https://open.spotify.com/album/74ee78HktAjqDQYgAPe5OE" target="_blank" rel="noopener" class="btn btn-pink">Spotify</a>
+          <a href="https://music.apple.com/us/album/my-brain-is-fried-single/6837789282" target="_blank" rel="noopener" class="btn btn-cyan">Apple Music</a>
+          <a href="https://music.amazon.com/tracks/B0HSK2PV2R" target="_blank" rel="noopener" class="btn btn-cyan">Amazon</a>
+          <a href="https://youtu.be/P8W12djGvjs" target="_blank" rel="noopener" class="btn btn-cyan">YouTube</a>
+        </div>
       </div>
     </div>
   </div>
@@ -455,7 +500,7 @@
     function close(){ sp.classList.add('hide'); document.body.style.overflow=''; sessionStorage.setItem('epSplashSeen','1'); setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },800); }
     var tmr=setTimeout(close,8000);
     document.getElementById('epSkip').addEventListener('click',function(){clearTimeout(tmr);close();});
-    document.getElementById('epEnter').addEventListener('click',function(){ clearTimeout(tmr); setTimeout(close,150); });
+    Array.prototype.forEach.call(sp.querySelectorAll('.eps-btn'),function(b){ b.addEventListener('click',function(){ clearTimeout(tmr); setTimeout(close,150); }); });
     sp.addEventListener('click',function(e){ if(e.target===sp){clearTimeout(tmr);close();} });
   })();
 
